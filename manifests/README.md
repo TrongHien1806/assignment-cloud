@@ -1,20 +1,11 @@
 # Manifest for k8s resources
 
-Create namespace:
+Create namespace, configmap, deployment, and service:
 
 ```bash
 kubectl apply -f manifest/namespace.yaml
-```
-
-Create deployment:
-
-```bash
+kubectl apply -f manifest/configmap.yaml
 kubectl apply -f manifest/deployment.yaml
-```
-
-Create service:
-
-```bash
 kubectl apply -f manifest/service.yaml
 ```
 
