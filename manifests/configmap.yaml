@@ -1,0 +1,9 @@
+apiVersion: v1
+data:
+  BASE_FEE_VND: "10000"
+  PER_KM_VND: "2000"
+  PER_KG_VND: "5000"
+kind: ConfigMap
+metadata:
+  name: shipquote-config
+  namespace: shipquote
