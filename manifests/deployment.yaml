@@ -1,0 +1,27 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app: shipquote
+  name: shipquote
+  namespace: shipquote
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: shipquote
+  template:
+    metadata:
+      labels:
+        app: shipquote
+    spec:
+      containers:
+        - image: 176741405782.dkr.ecr.ap-southeast-1.amazonaws.com/shipquote:latest
+          name: shipquote
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+            limits:
+              cpu: 500m
+              memory: 256Mi
