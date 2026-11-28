@@ -17,7 +17,7 @@ spec:
     spec:
       containers:
         - image: 176741405782.dkr.ecr.ap-southeast-1.amazonaws.com/shipquote:latest
-          name: shipquote
+          name: api
           resources:
             requests:
               cpu: 100m
@@ -25,3 +25,19 @@ spec:
             limits:
               cpu: 500m
               memory: 256Mi
+          env:
+            - name: BASE_FEE_VND
+              valueFrom:
+                configMapKeyRef:
+                  name: shipquote-config
+                  key: BASE_FEE_VND
+            - name: PER_KM_VND
+              valueFrom:
+                configMapKeyRef:
+                  name: shipquote-config
+                  key: PER_KM_VND
+            - name: PER_KG_VND
+              valueFrom:
+                configMapKeyRef:
+                  name: shipquote-config
+                  key: PER_KG_VND
